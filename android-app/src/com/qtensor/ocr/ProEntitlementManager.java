@@ -29,6 +29,7 @@ import com.android.billingclient.api.ProductDetails;
 import com.android.billingclient.api.Purchase;
 import com.android.billingclient.api.PurchasesUpdatedListener;
 import com.android.billingclient.api.QueryProductDetailsParams;
+import com.android.billingclient.api.QueryProductDetailsResult;
 import com.android.billingclient.api.QueryPurchasesParams;
 
 import java.lang.ref.WeakReference;
@@ -201,7 +202,9 @@ public final class ProEntitlementManager {
             QueryProductDetailsParams qParams = QueryProductDetailsParams.newBuilder()
                     .setProductList(Collections.singletonList(prod))
                     .build();
-            client.queryProductDetailsAsync(qParams, (billingResult, productDetailsList) -> {
+            client.queryProductDetailsAsync(qParams, (billingResult, queryResult) -> {
+                List<ProductDetails> productDetailsList =
+                        (queryResult != null) ? queryResult.getProductDetailsList() : null;
                 if (billingResult.getResponseCode() != BillingClient.BillingResponseCode.OK
                         || productDetailsList == null || productDetailsList.isEmpty()) {
                     Log.w(TAG, "queryProductDetailsAsync empty/error rc=" + billingResult.getResponseCode());
