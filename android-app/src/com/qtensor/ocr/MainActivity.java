@@ -207,6 +207,8 @@ public class MainActivity extends Activity {
         buildRootShell();
         setContentView(rootFrame);
 
+        ProEntitlementManager.syncPurchasesSilently(this, this::refreshAll);
+
         executor.execute(() -> {
             nativeHandle = QTensorOcrNative.nativeCreate(4);
             installAndLoadAllInternal();
@@ -1780,9 +1782,7 @@ public class MainActivity extends Activity {
                 showProPaywall(false, null);
                 return;
             }
-            proManager.unlockProLocal();
-            Toast.makeText(this, "ปลดล็อก QDoc Pro เรียบร้อยแล้ว ✓", Toast.LENGTH_SHORT).show();
-            showProPaywall(false, null);
+            ProEntitlementManager.launchPurchase(this, () -> showProPaywall(false, null));
         });
         ctaCard.addView(proPrimaryBtn);
 
@@ -1793,33 +1793,11 @@ public class MainActivity extends Activity {
         restoreBtn.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 12.5f);
         restoreBtn.setTypeface(Typeface.DEFAULT_BOLD);
         restoreBtn.setPadding(dp(8), dp(12), dp(8), dp(4));
-        restoreBtn.setOnClickListener(v -> {
-            refreshAll();
-            Toast.makeText(this,
-                    proManager.isPro()
-                            ? "พบสิทธิ์ Pro บนเครื่องนี้แล้ว ✓"
-                            : "ยังไม่พบประวัติการซื้อ Pro (กำลังใช้โหมดทดสอบ)",
-                    Toast.LENGTH_SHORT).show();
-        });
+        restoreBtn.setOnClickListener(v -> ProEntitlementManager.restorePurchases(this, this::refreshAll, null));
         ctaCard.addView(restoreBtn);
 
         proResetBtn = new TextView(this);
-        proResetBtn.setText("สลับกลับเป็นโหมดฟรี (สำหรับทดสอบ)");
-        proResetBtn.setGravity(Gravity.CENTER);
-        proResetBtn.setTextColor(TEXT_SECONDARY);
-        proResetBtn.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 11.5f);
-        proResetBtn.setPadding(dp(8), dp(8), dp(8), dp(4));
-        proResetBtn.setOnClickListener(v -> {
-            proManager.resetProLocal();
-            pdpaMaskEnabled = false;
-            if (isPdf && selectedPdfPages.size() > 1) {
-                int keep = pdfPreviewIndex + 1;
-                selectedPdfPages.clear();
-                selectedPdfPages.add(keep);
-            }
-            Toast.makeText(this, "สลับกลับเป็นโหมดฟรีแล้ว", Toast.LENGTH_SHORT).show();
-            refreshAll();
-        });
+        proResetBtn.setVisibility(View.GONE);
         ctaCard.addView(proResetBtn);
         col.addView(ctaCard);
 
@@ -1846,7 +1824,7 @@ public class MainActivity extends Activity {
             proPrimaryBtn.setText("ใช้งานฟีเจอร์ Pro ครบทั้งหมดแล้ว · กลับหน้าหลัก");
             proPrimaryBtn.setTextColor(Color.WHITE);
             proPrimaryBtn.setBackground(LiquidGlass.solidPill(this, 14, ACCENT_EMERALD));
-            if (proResetBtn != null) proResetBtn.setVisibility(View.VISIBLE);
+            if (proResetBtn != null) proResetBtn.setVisibility(View.GONE);
         } else {
             proStatusBadge.setText("สถานะ: รุ่นทดลองใช้ (จำกัดบางฟีเจอร์ Pro)");
             proStatusBadge.setTextColor(ACCENT_AMBER);

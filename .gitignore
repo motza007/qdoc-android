@@ -2,6 +2,7 @@
 *.apk
 *.aab
 *.apks
+*.idsig
 *.so
 *.o
 *.a
@@ -10,6 +11,7 @@
 *.jks
 *.keystore
 keystore.properties
+local.properties
 
 # Android / Gradle / NDK build caches
 android-app/build/
