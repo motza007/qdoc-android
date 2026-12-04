@@ -1,2 +1,32 @@
-# qdoc-android
-QDoc — Offline Thai/English AI Document Scanner, OCR &amp; PDF Studio for Android
+# QDoc — สแกนเอกสาร PDF & OCR ออฟไลน์ (Android)
+
+**QDoc** เป็นแอปสแกนเอกสาร แปลงไฟล์ PDF, Word, Excel, จัดการเอกสารราชการ/สำเนาบัตรประชาชน, เซ็นเอกสารอิเล็กทรอนิกส์ และเบลอข้อมูลส่วนบุคคล (PDPA) แบบ **ประมวลผลบนเครื่อง 100% (On-Device Offline)** โดยไม่อัปโหลดเอกสารขึ้นเซิร์ฟเวอร์
+
+ขับเคลื่อนด้วย **QTensor Native Engine** (C++20 / ARM64 / Runtime FP16 / 16 KB Page-Aligned) พร้อมโมเดล AI ภาษาไทย-อังกฤษ:
+- **OpenThai 2.2 OCR** — อ่านข้อความภาษาไทยและอังกฤษความแม่นยำสูง
+- **PP-DocLayout-M** — วิเคราะห์เลย์เอาต์เอกสารและหัวข้ออัตโนมัติ
+- **SLANet+ Table AI** — แปลงตารางในภาพ/PDF เป็น Excel (`.xlsx`) และ Word (`.docx`)
+- **OpenThai 2.0 NLP** — ตรวจจับข้อมูลสำคัญ (ชื่อ-สกุล, เลขบัตร, เบอร์โทร, อีเมล) สำหรับตั้งชื่อไฟล์และเบลอข้อมูล PDPA
+
+## ความสามารถหลัก (13 เครื่องมือในแอปเดียว)
+1. **สแกน OCR (รูปภาพ / กล้อง / PDF)** → คัดลอก / `.txt` / `.docx` / พรีวิว / แชร์
+2. **ตาราง → Excel (`.xlsx`)**
+3. **PDF → Word (`.docx`)**
+4. **Word (`.docx`) → PDF**
+5. **รูปภาพ → PDF** พร้อมครอปอัตโนมัติและปรับคมชัด (Scan Enhance)
+6. **สแกนบัตรสองหน้า (สำเนาบัตรประชาชน A4)** + ครอปไร้ขอบ + ตรา `"สำเนาถูกต้อง"` + ลายเซ็น + วันที่ พ.ศ.
+7. **เซ็นเอกสาร / ลายน้ำ (PDF)** + ตราคาดเฉียง + ปรับขนาดลายเซ็น + วันที่
+8. **รวม PDF / แยกหน้า PDF / ย่อขนาด PDF**
+9. **จัดเรียง & หมุนหน้า PDF**
+10. **แปลง PDF → รูปภาพ** (JPG / PNG)
+11. **เบลอข้อมูล PDPA อัตโนมัติ** (ภาพและ PDF หลายหน้า) + ปาดเบลอด้วยนิ้วเอง
+12. **ตั้งรหัสผ่านป้องกัน PDF (128-bit Encryption)**
+13. **เอกสารส่วนตัว (Personal Vault)** — เก็บสำเนาบัตร, ลายเซ็นที่ใช้บ่อย และประวัติ พร้อมล็อกด้วยสแกนนิ้ว/ใบหน้า/PIN
+
+## Privacy Policy (นโยบายความเป็นส่วนตัว)
+- [QDoc Privacy Policy (Public GitHub Gist)](https://gist.github.com/motza007/cfbd158dec105674f783c0abb51ea92e)
+
+## Package Info
+- **App Name:** QDoc
+- **Application ID:** `com.qtensor.ocr`
+- **Architecture:** `arm64-v8a` (Android 8.0+ / API 26+, Target SDK 35, 16 KB Page Size Ready)

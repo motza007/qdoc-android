@@ -1,0 +1,35 @@
+# Build artifacts & binaries
+*.apk
+*.aab
+*.apks
+*.so
+*.o
+*.a
+*.dex
+*.jar
+*.jks
+*.keystore
+keystore.properties
+
+# Android / Gradle / NDK build caches
+android-app/build/
+android-app/.gradle/
+android-app/.gradle-dist/
+android-app/release-keystore/
+android-app/jniLibs/
+.gradle/
+build/
+out/
+
+# Large prebuilt AI model weights (>10MB, bundled at build time)
+android-app/assets/models/
+models/
+
+# Generated store & IDE files
+.venv/
+__pycache__/
+*.pyc
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
